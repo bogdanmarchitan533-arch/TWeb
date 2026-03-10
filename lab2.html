@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChirieAuto — Închirieri Auto Moldova</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e63946;
+      --dark: #0d0d14;
+      --navy: #1a1a2e;
+      --blue: #16213e;
+      --mid: #0f3460;
+      --white: #f8f8f8;
+      --gray: #aaa;
+      --card-bg: #ffffff;
+      --border: #e0e0e0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* ── PAGE SYSTEM ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--dark);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      color: white;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    .logo span { color: var(--red); }
+
+    nav { display: flex; gap: 8px; align-items: center; }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #ccc;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    nav button:hover, nav button.active { color: white; background: rgba(255,255,255,0.08); }
+
+    .nav-cta {
+      background: var(--red) !important;
+      color: white !important;
+      padding: 8px 20px !important;
+      border-radius: 6px !important;
+    }
+    .nav-cta:hover { background: #c1121f !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(230,57,70,0.08) 0%, transparent 60%);
+    }
+
+    .hero-text {
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(230,57,70,0.15);
+      color: var(--red);
+      border: 1px solid rgba(230,57,70,0.3);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-text h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      color: white;
+      line-height: 0.95;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .hero-text h2 span { color: var(--red); }
+
+    .hero-text p {
+      color: #999;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 420px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary:hover { background: #c1121f; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.06); }
+
+    .hero-image {
+      position: relative;
+      height: 100%;
+      min-height: 88vh;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.7;
+    }
+
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--dark) 0%, transparent 40%);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--mid);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .stat {
+      padding: 28px 48px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      flex: 1;
+      min-width: 140px;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--red);
+      letter-spacing: 1px;
+    }
+
+    .stat p { font-size: 0.82rem; color: #ccc; margin-top: 2px; font-weight: 500; letter-spacing: 0.5px; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      padding: 70px 20px 40px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--navy);
+      letter-spacing: 2px;
+    }
+
+    .section-title p { color: var(--gray); margin-top: 10px; font-size: 1rem; }
+
+    /* ── CARS GRID ── */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      padding: 0 60px 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .car-card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .car-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      border-color: transparent;
+    }
+
+    .car-photo {
+      height: 190px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .car-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .car-card:hover .car-photo img { transform: scale(1.05); }
+
+    .car-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.65);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .car-body { padding: 20px; }
+
+    .car-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .car-tip { font-size: 0.8rem; color: #999; margin-bottom: 14px; }
+
+    .car-specs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .car-specs span {
+      background: #f2f3f6;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .car-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .car-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      letter-spacing: 1px;
+    }
+    .car-price small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      color: #999;
+      font-weight: 400;
+    }
+
+    .btn-reserve {
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-reserve:hover { background: #c1121f; }
+
+    /* ── CAR DETAIL PAGE ── */
+    .car-detail { max-width: 1100px; margin: 0 auto; padding: 60px 40px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid var(--border);
+      color: #555;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-bottom: 40px;
+      transition: all 0.2s;
+    }
+    .back-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+    .car-detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .car-detail-img {
+      border-radius: 16px;
+      overflow: hidden;
+      height: 380px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+    .car-detail-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .car-detail-info h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--navy);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .car-detail-type {
+      color: #999;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .car-detail-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--red);
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+    .car-detail-price small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      color: #999;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .spec-item {
+      background: #f6f7fa;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+    .spec-item .spec-label { font-size: 0.75rem; color: #999; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+    .spec-item .spec-val { font-size: 0.95rem; color: var(--navy); font-weight: 600; }
+
+    .detail-desc {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #page-cum { background: var(--dark); min-height: 100vh; padding-bottom: 80px; }
+    #page-cum .section-title h2 { color: white; }
+    #page-cum .section-title { padding-top: 80px; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding: 0 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .step {
+      background: #16213e;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .step:hover { transform: translateY(-4px); }
+
+    .step .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(230,57,70,0.15);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .step .icon { font-size: 2.4rem; margin-bottom: 14px; }
+
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .step p { font-size: 0.87rem; color: #aaa; line-height: 1.7; }
+
+    /* ── RESERVATION PAGE ── */
+    #page-rezervare {
+      background: #f6f7fa;
+      min-height: 100vh;
+      padding: 80px 40px;
+    }
+
+    .rezervare-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+      border: 1px solid var(--border);
+    }
+
+    .rezervare-wrapper h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--navy);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .rezervare-wrapper > p { color: #999; margin-bottom: 36px; font-size: 0.95rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      background: white;
+      color: #333;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(230,57,70,0.08);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .total-box {
+      background: #f6f7fa;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #eaeaea;
+    }
+
+    .total-box span { font-size: 0.9rem; color: #777; }
+    .total-box strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--red);
+      letter-spacing: 1px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.5px;
+    }
+    .submit-btn:hover { background: #c1121f; transform: translateY(-1px); }
+
+    /* Success overlay */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-overlay.show { display: flex; }
+
+    .success-box {
+      background: white;
+      border-radius: 20px;
+      padding: 50px 60px;
+      text-align: center;
+      max-width: 440px;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-box .checkmark { font-size: 4rem; margin-bottom: 16px; }
+    .success-box h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--navy);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .success-box p { color: #777; font-size: 0.95rem; line-height: 1.7; margin-bottom: 28px; }
+
+    /* ── CONTACT PAGE ── */
+    #page-contact { background: white; min-height: 100vh; padding: 80px 60px; }
+
+    .contact-hero {
+      background: var(--dark);
+      border-radius: 20px;
+      padding: 70px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 50%, rgba(230,57,70,0.12) 0%, transparent 60%);
+    }
+
+    .contact-hero h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: white;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-hero h2 span { color: var(--red); }
+    .contact-hero p { color: #aaa; font-size: 1rem; line-height: 1.8; position: relative; z-index: 1; }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-card {
+      background: #16213e;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .contact-card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .contact-card h4 { color: white; font-size: 0.9rem; margin-bottom: 8px; }
+    .contact-card p { color: #aaa; font-size: 0.85rem; line-height: 1.7; }
+
+    .map-placeholder {
+      background: #f0f2f5;
+      border-radius: 16px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #ccc;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .map-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      opacity: 0.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #666;
+      text-align: center;
+      padding: 28px 40px;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    footer span { color: var(--red); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+      .hero-text { padding: 60px 30px; }
+      .cars-grid { padding: 0 20px 60px; }
+      .steps { padding: 0 20px; }
+      .car-detail-grid { grid-template-columns: 1fr; }
+      .contact-hero { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr 1fr; }
+      #page-contact { padding: 40px 20px; }
+      .contact-hero { padding: 40px 30px; }
+      header { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="showPage('home')">Chirie<span>Auto</span></div>
+  <nav>
+    <button onclick="showPage('masini')" id="nav-masini">Mașini</button>
+    <button onclick="showPage('cum')" id="nav-cum">Cum Funcționează</button>
+    <button onclick="showPage('contact')" id="nav-contact">Contact</button>
+    <button class="nav-cta" onclick="showPage('rezervare')">Rezervare</button>
+  </nav>
+</header>
+
+<!-- ════════════════════════════════ HOME PAGE ════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">🇲🇩 Disponibil în toată Moldova</div>
+      <h2>Închiriază<br>o mașină<br><span>rapid</span> &<br><span>ușor</span></h2>
+      <p>Flotă modernă, prețuri corecte, suport 24/7.<br>De la economice la premium — tot ce ai nevoie.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('masini')">Vezi Mașinile</button>
+        <button class="btn-outline" onclick="showPage('cum')">Cum Funcționează</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80" alt="Mașini de lux" />
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><h3>120+</h3><p>Mașini Disponibile</p></div>
+    <div class="stat"><h3>3000+</h3><p>Clienți Mulțumiți</p></div>
+    <div class="stat"><h3>5 ★</h3><p>Rating Mediu</p></div>
+    <div class="stat"><h3>24/7</h3><p>Suport Clienți</p></div>
+    <div class="stat"><h3>8+</h3><p>Ani de Experiență</p></div>
+  </div>
+
+  <!-- FEATURED CARS PREVIEW -->
+  <div class="section-title">
+    <div class="section-label">Flotă Selectată</div>
+    <h2>Mașinile Noastre</h2>
+    <p>Alege din colecția noastră variată de autovehicule</p>
+  </div>
+
+  <div class="cars-grid" id="home-cars-grid">
+    <!-- populated by JS -->
+  </div>
+
+  <!-- HOW IT WORKS TEASER -->
+  <div style="background:var(--dark); padding:70px 60px; text-align:center; margin-top:20px;">
+    <div class="section-label" style="color:var(--red);">Simplu & Rapid</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:white;letter-spacing:2px;margin-bottom:10px;">Doar 4 Pași</h2>
+    <p style="color:#aaa;margin-bottom:50px;">Procesul nostru simplu de închiriere</p>
+    <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;max-width:900px;margin:0 auto 40px;">
+      <div style="text-align:center;color:white;flex:1;min-width:150px;">
+        <div style="font-size:2.5rem;margin-bottom:10px;">🔍</div>
+        <strong style="color:var(--red);">1. Alege</strong>
+        <p style="color:#aaa;font-size:0.85rem;margin-top:6px;">Navighează flota și selectează mașina</p>
+      </div>
+      <div style="text-align:center;color:white;flex:1;min-width:150px;">
+        <div style="font-size:2.5rem;margin-bottom:10px;">📅</div>
+        <strong style="color:var(--red);">2. Rezervă</strong>
+        <p style="color:#aaa;font-size:0.85rem;margin-top:6px;">Completează formularul online</p>
+      </div>
+      <div style="text-align:center;color:white;flex:1;min-width:150px;">
+        <div style="font-size:2.5rem;margin-bottom:10px;">💳</div>
+        <strong style="color:var(--red);">3. Confirmă</strong>
+        <p style="color:#aaa;font-size:0.85rem;margin-top:6px;">Plătești avansul și primești confirmarea</p>
+      </div>
+      <div style="text-align:center;color:white;flex:1;min-width:150px;">
+        <div style="font-size:2.5rem;margin-bottom:10px;">🚗</div>
+        <strong style="color:var(--red);">4. Preia</strong>
+        <p style="color:#aaa;font-size:0.85rem;margin-top:6px;">Vino cu actele și pleacă la drum</p>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="showPage('cum')">Detalii Complete</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ MAȘINI PAGE ════════════════════════════════ -->
+<div class="page" id="page-masini">
+  <div style="background:var(--dark);padding:60px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.05);">
+    <div class="section-label">Flotă Completă</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:white;letter-spacing:2px;margin-bottom:10px;">Mașinile Noastre</h2>
+    <p style="color:#aaa;font-size:1rem;">Alege mașina perfectă pentru nevoile tale</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div style="background:#f6f7fa;padding:20px 60px;border-bottom:1px solid #e8e8e8;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <span style="font-size:0.82rem;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:1px;margin-right:8px;">Filtrează:</span>
+    <button class="filter-btn active" data-filter="all" onclick="filterCars('all', this)">Toate</button>
+    <button class="filter-btn" data-filter="economic" onclick="filterCars('economic', this)">Economice</button>
+    <button class="filter-btn" data-filter="confort" onclick="filterCars('confort', this)">Confort</button>
+    <button class="filter-btn" data-filter="premium" onclick="filterCars('premium', this)">Premium</button>
+    <button class="filter-btn" data-filter="van" onclick="filterCars('van', this)">Van / SUV</button>
+  </div>
+
+  <div class="cars-grid" id="masini-grid" style="padding-top:50px;">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- ════════════════════════════════ CAR DETAIL PAGE ════════════════════════════════ -->
+<div class="page" id="page-car-detail">
+  <div class="car-detail" id="car-detail-content">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+<!-- ════════════════════════════════ CUM FUNCȚIONEAZĂ PAGE ════════════════════════════════ -->
+<div class="page" id="page-cum">
+  <div style="background:var(--dark);padding:100px 60px 80px;text-align:center;">
+    <div class="section-label">Ghid Complet</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:4rem;color:white;letter-spacing:3px;margin-bottom:16px;">Cum Funcționează?</h2>
+    <p style="color:#aaa;font-size:1.05rem;max-width:500px;margin:0 auto;">Procesul nostru de închiriere este simplu, transparent și rapid</p>
+  </div>
+
+  <!-- STEPS DETAILED -->
+  <div style="background:var(--dark);padding:0 60px 80px;">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="icon">🔍</div>
+        <h3>Alege Mașina</h3>
+        <p>Răsfoiește colecția noastră completă. Filtrează după categorie, preț sau număr de locuri. Fiecare mașină are poze reale și specificații complete.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="icon">📅</div>
+        <h3>Rezervă Online</h3>
+        <p>Completează formularul de rezervare cu datele tale și perioada dorită. Procesul durează mai puțin de 2 minute.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="icon">💳</div>
+        <h3>Confirmă și Plătește</h3>
+        <p>Primești confirmare pe email în câteva minute. Achită avansul (30%) prin card bancar sau numerar la birou.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="icon">🚗</div>
+        <h3>Preia Mașina</h3>
+        <p>Vino la biroul nostru cu buletinul de identitate și permisul auto. Semnăm contractul și ești pe drum!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUIREMENTS -->
+  <div style="background:#f6f7fa;padding:80px 60px;">
+    <div class="section-title" style="padding-top:0;">
+      <div class="section-label">Condiții</div>
+      <h2>Ce Este Necesar?</h2>
+      <p>Cerințe minime pentru închirierea unui vehicul</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:900px;margin:0 auto;">
+      <div style="background:white;border-radius:12px;padding:28px;border:1px solid #eaeaea;">
+        <div style="font-size:2rem;margin-bottom:12px;">🪪</div>
+        <h4 style="color:var(--navy);margin-bottom:8px;font-size:1rem;">Buletin de Identitate</h4>
+        <p style="color:#888;font-size:0.87rem;line-height:1.6;">Document de identitate valabil. Vârsta minimă: 21 ani.</p>
+      </div>
+      <div style="background:white;border-radius:12px;padding:28px;border:1px solid #eaeaea;">
+        <div style="font-size:2rem;margin-bottom:12px;">🚘</div>
+        <h4 style="color:var(--navy);margin-bottom:8px;font-size:1rem;">Permis Auto</h4>
+        <p style="color:#888;font-size:0.87rem;line-height:1.6;">Permis valabil, obținut cu cel puțin 2 ani în urmă.</p>
+      </div>
+      <div style="background:white;border-radius:12px;padding:28px;border:1px solid #eaeaea;">
+        <div style="font-size:2rem;margin-bottom:12px;">💰</div>
+        <h4 style="color:var(--navy);margin-bottom:8px;font-size:1rem;">Avans (30%)</h4>
+        <p style="color:#888;font-size:0.87rem;line-height:1.6;">Avans rambursabil la returnarea mașinii în stare bună.</p>
+      </div>
+      <div style="background:white;border-radius:12px;padding:28px;border:1px solid #eaeaea;">
+        <div style="font-size:2rem;margin-bottom:12px;">📋</div>
+        <h4 style="color:var(--navy);margin-bottom:8px;font-size:1rem;">Contract</h4>
+        <p style="color:#888;font-size:0.87rem;line-height:1.6;">Semnarea contractului de închiriere la preluarea mașinii.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div style="padding:80px 60px;max-width:800px;margin:0 auto;">
+    <div class="section-title" style="padding-top:0;">
+      <div class="section-label">Întrebări Frecvente</div>
+      <h2>FAQ</h2>
+    </div>
+    <div id="faq-list">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ REZERVARE PAGE ════════════════════════════════ -->
+<div class="page" id="page-rezervare">
+  <div class="rezervare-wrapper">
+    <h2>Rezervare Rapidă</h2>
+    <p>Completează formularul și te contactăm în cel mai scurt timp posibil</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nume</label>
+        <input type="text" placeholder="Ex: Ion" />
+      </div>
+      <div class="form-group">
+        <label>Prenume</label>
+        <input type="text" placeholder="Ex: Popescu" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="+373 69 123 456" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="ion@gmail.com" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Mașina Dorită</label>
+      <select id="rez-masina" onchange="calcTotal()">
+        <option value="">-- Selectează mașina --</option>
+        <option value="250">Dacia Logan — 250 lei/zi</option>
+        <option value="320">Volkswagen Polo — 320 lei/zi</option>
+        <option value="380">Skoda Octavia — 380 lei/zi</option>
+        <option value="480">Toyota Camry — 480 lei/zi</option>
+        <option value="580">Kia Sportage — 580 lei/zi</option>
+        <option value="600">Ford Transit — 600 lei/zi</option>
+        <option value="750">BMW Seria 3 — 750 lei/zi</option>
+        <option value="1200">Mercedes C-Class — 1200 lei/zi</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data Ridicării</label>
+        <input type="date" id="rez-start" onchange="calcTotal()" />
+      </div>
+      <div class="form-group">
+        <label>Data Returnării</label>
+        <input type="date" id="rez-end" onchange="calcTotal()" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Locul Ridicării</label>
+      <select>
+        <option>Biroul Central — Str. Ștefan cel Mare 10, Chișinău</option>
+        <option>Aeroport Chișinău</option>
+        <option>Gara Feroviară</option>
+        <option>Livrare la adresă (+200 lei)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Observații (opțional)</label>
+      <textarea placeholder="Ex: Doresc scaun auto pentru copil, GPS etc."></textarea>
+    </div>
+
+    <div class="total-box" id="total-box" style="display:none;">
+      <span>Total estimat:</span>
+      <strong id="total-val">0 lei</strong>
+    </div>
+
+    <button class="submit-btn" onclick="submitReservation()">✉️ Trimite Rezervarea</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ CONTACT PAGE ════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <div class="contact-hero">
+    <div>
+      <div class="section-label">Suntem Aproape</div>
+      <h2>Contactează-<span>ne</span></h2>
+      <p>Suntem disponibili zilnic pentru orice întrebări, reclamații sau sugestii. Echipa noastră îți răspunde în cel mult 30 de minute în orele de program.</p>
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <h4>Adresă</h4>
+        <p>Str. Ștefan cel Mare 10<br>Chișinău, Moldova</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h4>Telefon</h4>
+        <p>+373 22 123 456<br>+373 69 987 654</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📧</div>
+        <h4>Email</h4>
+        <p>info@chirieauto.md<br>rezervari@chirieauto.md</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h4>Program</h4>
+        <p>Lun–Vin: 8:00–20:00<br>Sâmbătă: 9:00–17:00</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-placeholder">
+    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?w=1200&q=80" alt="Chișinău hartă" />
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div style="max-width:620px;margin:60px auto 0;">
+    <div class="section-title" style="padding-top:0;text-align:left;">
+      <div class="section-label">Scrie-ne</div>
+      <h2>Trimite un Mesaj</h2>
+    </div>
+    <div style="background:white;border-radius:16px;padding:40px;border:1px solid #eaeaea;box-shadow:0 4px 20px rgba(0,0,0,0.05);">
+      <div class="form-row">
+        <div class="form-group"><label>Nume</label><input type="text" placeholder="Numele tău" /></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="email@exemplu.com" /></div>
+      </div>
+      <div class="form-group"><label>Subiect</label><input type="text" placeholder="Subiectul mesajului" /></div>
+      <div class="form-group"><label>Mesaj</label><textarea style="min-height:120px" placeholder="Scrie mesajul tău..."></textarea></div>
+      <button class="submit-btn" onclick="alert('Mesajul a fost trimis! Vă mulțumim.')">Trimite Mesajul</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>ChirieAuto</span>. Toate drepturile rezervate. | Chișinău, Moldova</p>
+</footer>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="checkmark">✅</div>
+    <h3>Rezervare Trimisă!</h3>
+    <p>Îți mulțumim! Cererea ta a fost primită cu succes. Un operator te va contacta în cel mult <strong>2 ore</strong> pentru confirmare.</p>
+    <button class="btn-primary" onclick="document.getElementById('success-overlay').classList.remove('show');showPage('home')">Înapoi Acasă</button>
+  </div>
+</div>
+
+<style>
+.filter-btn {
+  background: white;
+  border: 1.5px solid #ddd;
+  color: #555;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-btn:hover { border-color: var(--red); color: var(--red); }
+.filter-btn.active { background: var(--red); border-color: var(--red); color: white; }
+
+.faq-item {
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.faq-q {
+  padding: 18px 20px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.faq-q:hover { background: #f9f9f9; }
+.faq-a {
+  display: none;
+  padding: 0 20px 18px;
+  color: #777;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-arrow { transition: transform 0.2s; color: var(--red); }
+</style>
+
+<script>
+const cars = [
+  {
+    id: 1, name: "Dacia Logan", type: "Sedan · Economică", category: "economic",
+    fuel: "Benzină", transmission: "Manuală", seats: 5, price: 250,
+    img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80",
+    badge: "Economică",
+    desc: "Dacia Logan este alegerea ideală pentru cei care caută o mașină fiabilă și economică. Perfectă pentru deplasări urbane și excursii de weekend, consumă puțin și este ușor de condus.",
+    extras: ["AC", "Radio Bluetooth", "Geamuri electrice"]
+  },
+  {
+    id: 2, name: "Volkswagen Polo", type: "Hatchback · Confort", category: "confort",
+    fuel: "Benzină", transmission: "Automată", seats: 5, price: 320,
+    img: "https://images.unsplash.com/photo-1471444928139-48c5bf5173f8?w=600&q=80",
+    badge: "Confort",
+    desc: "Volkswagen Polo combină designul elegant cu confortul zilnic. Cutia automată face condusul în trafic urban un adevărat plăcere. Echipat cu tehnologie modernă și sisteme de siguranță avansate.",
+    extras: ["AC Automat", "Apple CarPlay", "Camera Marșarier", "Lane Assist"]
+  },
+  {
+    id: 3, name: "Toyota Camry", type: "Sedan · Premium", category: "premium",
+    fuel: "Hibrid", transmission: "Automată", seats: 5, price: 480,
+    img: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=80",
+    badge: "Premium",
+    desc: "Toyota Camry Hybrid îmbină eleganța cu eficiența. Tehnologia hibridă reduce consumul de carburant cu până la 40% față de versiunile convenționale. Perfectă pentru călătorii lungi și stil de viață premium.",
+    extras: ["Hybrid", "Scaune Piele", "Sunroof", "Apple CarPlay", "Adaptive Cruise"]
+  },
+  {
+    id: 4, name: "Ford Transit", type: "Van · Spațios", category: "van",
+    fuel: "Diesel", transmission: "Manuală", seats: 9, price: 600,
+    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
+    badge: "Van 9 locuri",
+    desc: "Ford Transit este soluția perfectă pentru grupuri mari sau transport de marfă. Cu 9 locuri spațioase și un portbagaj generos, este ideal pentru excursii de grup, aeroporturi sau evenimente.",
+    extras: ["9 locuri", "AC Față/Spate", "USB Charging", "Portbagaj Mare"]
+  },
+  {
+    id: 5, name: "BMW Seria 3", type: "Sedan · Sport", category: "premium",
+    fuel: "Benzină", transmission: "Automată", seats: 5, price: 750,
+    img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80",
+    badge: "Sport",
+    desc: "BMW Seria 3 reprezintă perfecțiunea în clasa sport premium. Motorul puternic, suspensia sportivă și interiorul luxos te fac să te simți șofer profesionist la fiecare oprire de semafor.",
+    extras: ["Sport Mode", "Scaune M", "Head-Up Display", "Harman Kardon", "Wireless Charging"]
+  },
+  {
+    id: 6, name: "Skoda Octavia", type: "Sedan · Familial", category: "confort",
+    fuel: "Diesel", transmission: "Manuală", seats: 5, price: 380,
+    img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&q=80",
+    badge: "Familial",
+    desc: "Skoda Octavia este mașina de familie prin excelență. Spațioasă, confortabilă și economică, oferă tot ce ai nevoie pentru o familie modernă. Portbagajul uriaș și consumul redus o fac ideală pentru vacanțe.",
+    extras: ["Portbagaj 580L", "AC Automat", "Senzori Parcare", "Bluetooth"]
+  },
+  {
+    id: 7, name: "Kia Sportage", type: "SUV · Confort", category: "van",
+    fuel: "Benzină", transmission: "Automată", seats: 5, price: 580,
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80",
+    badge: "SUV",
+    desc: "Kia Sportage este SUV-ul modern care combină utilitatea cu stilul. Înaltă, spațioasă și sigură, este perfectă atât pentru oraș cât și pentru drumuri mai grele.",
+    extras: ["AWD disponibil", "Sunroof", "Camera 360°", "Wireless CarPlay"]
+  },
+  {
+    id: 8, name: "Mercedes C-Class", type: "Sedan · Lux", category: "premium",
+    fuel: "Benzină", transmission: "Automată", seats: 5, price: 1200,
+    img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=80",
+    badge: "Lux",
+    desc: "Mercedes-Benz C-Class este simbolul luxului accesibil. Fiecare detaliu al interiorului a fost conceput pentru confort maxim. Sistemul MBUX cu comandă vocală și ecranele curbate fac din fiecare călătorie o experiență premium.",
+    extras: ["MBUX AI", "Burmester Sound", "Masaj Scaune", "Night Vision", "Parbriz HUD"]
+  }
+];
+
+const faqs = [
+  { q: "Care este vârsta minimă pentru închiriere?", a: "Vârsta minimă este de 21 ani cu permis auto obținut cu cel puțin 2 ani în urmă. Pentru mașinile premium (BMW, Mercedes), vârsta minimă este 25 ani." },
+  { q: "Pot circula în afara Moldovei?", a: "Da, cu acordul nostru prealabil și achitarea unui supplement de 100 lei/zi. Disponibil pentru România, Ucraina și Bulgaria. Contactați-ne pentru detalii." },
+  { q: "Ce se întâmplă dacă mașina are o defecțiune?", a: "Suntem disponibili 24/7. Trimitem imediat asistență rutieră sau vehicul de înlocuire. Toate mașinile sunt acoperite de asigurare completă CASCO." },
+  { q: "Se acceptă carduri bancare?", a: "Da, acceptăm Visa, Mastercard și American Express. Avansul poate fi achitat și în numerar la biroul nostru." },
+  { q: "Pot returna mașina mai devreme?", a: "Da, suma se calculează proporțional cu zilele efectiv folosite, minus o taxă de anulare de 10% din suma totală." },
+  { q: "Este combustibilul inclus în preț?", a: "Nu, combustibilul este pe cheltuiala clientului. Mașina se predă cu rezervorul plin și trebuie returnată la fel." }
+];
+
+function renderCars(grid, filterFn) {
+  const list = filterFn ? cars.filter(filterFn) : cars;
+  grid.innerHTML = list.map(c => `
+    <div class="car-card" onclick="openCarDetail(${c.id})">
+      <div class="car-photo">
+        <img src="${c.img}" alt="${c.name}" loading="lazy" />
+        <span class="car-badge">${c.badge}</span>
+      </div>
+      <div class="car-body">
+        <h3>${c.name}</h3>
+        <p class="car-tip">${c.type}</p>
+        <div class="car-specs">
+          <span>⛽ ${c.fuel}</span>
+          <span>⚙️ ${c.transmission}</span>
+          <span>👥 ${c.seats} locuri</span>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">${c.price} <small>lei/zi</small></div>
+          <button class="btn-reserve" onclick="event.stopPropagation();openRezerv(${c.id})">Rezervă</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCarDetail(id) {
+  const c = cars.find(x => x.id === id);
+  const content = document.getElementById('car-detail-content');
+  content.innerHTML = `
+    <button class="back-btn" onclick="history.back(); showPage('masini')">← Înapoi la Mașini</button>
+    <div class="car-detail-grid">
+      <div>
+        <div class="car-detail-img">
+          <img src="${c.img.replace('w=600', 'w=900')}" alt="${c.name}" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;">
+          ${c.extras.map(e => `<div style="background:#f6f7fa;border-radius:8px;padding:12px;text-align:center;font-size:0.8rem;font-weight:600;color:#555;">✓ ${e}</div>`).join('')}
+        </div>
+      </div>
+      <div class="car-detail-info">
+        <div class="car-badge" style="position:static;display:inline-block;margin-bottom:12px;">${c.badge}</div>
+        <h1>${c.name}</h1>
+        <p class="car-detail-type">${c.type}</p>
+        <div class="car-detail-price">${c.price} <small>lei / zi</small></div>
+        <div class="specs-grid">
+          <div class="spec-item"><div class="spec-label">Combustibil</div><div class="spec-val">${c.fuel}</div></div>
+          <div class="spec-item"><div class="spec-label">Transmisie</div><div class="spec-val">${c.transmission}</div></div>
+          <div class="spec-item"><div class="spec-label">Locuri</div><div class="spec-val">${c.seats} persoane</div></div>
+          <div class="spec-item"><div class="spec-label">Categorie</div><div class="spec-val">${c.badge}</div></div>
+        </div>
+        <p class="detail-desc">${c.desc}</p>
+        <button class="btn-primary" style="width:100%;padding:15px;font-size:1rem;" onclick="openRezerv(${c.id})">🚗 Rezervă Această Mașină</button>
+      </div>
+    </div>
+  `;
+  showPage('car-detail');
+}
+
+function openRezerv(id) {
+  const c = cars.find(x => x.id === id);
+  const sel = document.getElementById('rez-masina');
+  for (let opt of sel.options) {
+    if (opt.value == c.price) { sel.value = c.price; break; }
+  }
+  showPage('rezervare');
+}
+
+function filterCars(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('masini-grid');
+  renderCars(grid, cat === 'all' ? null : c => c.category === cat);
+}
+
+function calcTotal() {
+  const price = parseInt(document.getElementById('rez-masina').value) || 0;
+  const start = document.getElementById('rez-start').value;
+  const end = document.getElementById('rez-end').value;
+  const box = document.getElementById('total-box');
+  if (price && start && end) {
+    const days = Math.max(1, Math.round((new Date(end) - new Date(start)) / 86400000));
+    if (days > 0) {
+      document.getElementById('total-val').textContent = (price * days) + ' lei (' + days + ' zile)';
+      box.style.display = 'flex';
+    }
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function submitReservation() {
+  document.getElementById('success-overlay').classList.add('show');
+}
+
+function renderFAQ() {
+  document.getElementById('faq-list').innerHTML = faqs.map((f, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})">
+        ${f.q} <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFaq(i) {
+  const el = document.getElementById('faq-' + i);
+  el.classList.toggle('open');
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + name);
+  if (nb) nb.classList.add('active');
+}
+
+// Init
+renderCars(document.getElementById('home-cars-grid'));
+renderCars(document.getElementById('masini-grid'));
+renderFAQ();
+
+// Set today as min date for reservation
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('rez-start').min = today;
+document.getElementById('rez-end').min = today;
+</script>
+
+</body>
+</html>
